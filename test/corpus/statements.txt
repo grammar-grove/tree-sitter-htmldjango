@@ -956,3 +956,29 @@ verbatim content with a brace before the end tag
     (tag_name)
     (end_paired_statement))
   (content))
+
+================================================================================
+hyphenated block names
+================================================================================
+
+{% block object-tools %}{% endblock object-tools %}
+{% partialdef a-b|upper %}
+
+--------------------------------------------------------------------------------
+
+(template
+  (paired_statement
+    (tag_name)
+    (variable
+      (variable_name))
+    (tag_name)
+    (variable
+      (variable_name))
+    (end_paired_statement))
+  (unpaired_statement
+    (tag_name)
+    (variable
+      (variable_name)
+      (filter
+        (filter_name))))
+  (content))

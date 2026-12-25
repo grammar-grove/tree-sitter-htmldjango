@@ -36,6 +36,10 @@ module.exports = grammar({
     // Django variables cannot start with an "_", can contain one or more words separated by a "."
     variable_name: ($) => /[a-zA-Z](\w+)?((\.?\w)+)?/,
 
+    // Block and partial names may hold hyphens ("object-tools"); a "{{ }}" variable may not.
+    _hyphenated_variable: ($) => seq(alias($._hyphenated_name, $.variable_name), repeat(seq("|", $.filter))),
+    _hyphenated_name: ($) => /[a-zA-Z]\w*(-\w+)+/,
+
     filter: ($) =>
       seq(
         $.filter_name,
@@ -157,6 +161,7 @@ module.exports = grammar({
           $.boolean,
           $.string,
           $.variable,
+          alias($._hyphenated_variable, $.variable),
           $._translated_string,
         ),
         optional(choice(",", "=")),

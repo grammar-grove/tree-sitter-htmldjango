@@ -364,6 +364,40 @@
       "type": "PATTERN",
       "value": "[a-zA-Z](\\w+)?((\\.?\\w)+)?"
     },
+    "_hyphenated_variable": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_hyphenated_name"
+          },
+          "named": true,
+          "value": "variable_name"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "|"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "filter"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "_hyphenated_name": {
+      "type": "PATTERN",
+      "value": "[a-zA-Z]\\w*(-\\w+)+"
+    },
     "filter": {
       "type": "SEQ",
       "members": [
@@ -1570,6 +1604,15 @@
             {
               "type": "SYMBOL",
               "name": "variable"
+            },
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_hyphenated_variable"
+              },
+              "named": true,
+              "value": "variable"
             },
             {
               "type": "SYMBOL",
