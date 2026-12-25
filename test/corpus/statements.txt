@@ -632,7 +632,7 @@ labeled verbatim containing bare endverbatim
 ==================
 
 {% verbatim myblock %}
-  Avoid template rendering via the {% verbatim %}{{ }}{% endverbatim %} block.
+  Django shows {% verbatim %}{{ }}{% endverbatim %} literally.
 {% endverbatim myblock %}
 
 ---
@@ -830,17 +830,17 @@ custom
     (tag_name))
   (content)
   (unpaired_statement
-      (tag_name))
+    (tag_name))
   (unpaired_statement
     (tag_name))
   (content)
   (unpaired_statement
-      (tag_name))
+    (tag_name))
   (unpaired_statement
     (tag_name))
   (content)
   (unpaired_statement
-      (tag_name))
+    (tag_name))
   (content))
 
 ==================
@@ -894,3 +894,65 @@ unterminated verbatim stays opaque through EOF
   (ERROR
     (tag_name)
     (content)))
+
+==================
+tags inside elif and else branches
+==================
+
+{% if a %}{% elif b %}
+{% csrf_token %}{% elif c > -1 %}text{% url "home" %}{% else %}{% if d %}{% elif e %}{% endif %}{% endif %}
+
+---
+
+(template
+  (paired_statement
+    (tag_name)
+    (variable
+      (variable_name))
+    (branch_statement
+      (tag_name)
+      (variable
+        (variable_name)))
+    (unpaired_statement
+      (tag_name))
+    (branch_statement
+      (tag_name)
+      (variable
+        (variable_name))
+      (operator)
+      (number))
+    (content)
+    (unpaired_statement
+      (tag_name)
+      (string))
+    (branch_statement
+      (tag_name))
+    (paired_statement
+      (tag_name)
+      (variable
+        (variable_name))
+      (branch_statement
+        (tag_name)
+        (variable
+          (variable_name)))
+      (tag_name)
+      (end_paired_statement))
+    (tag_name)
+    (end_paired_statement))
+  (content))
+
+==================
+verbatim content with a brace before the end tag
+==================
+
+{% verbatim %}{{% endverbatim %}
+
+---
+
+(template
+  (paired_statement
+    (tag_name)
+    (content)
+    (tag_name)
+    (end_paired_statement))
+  (content))

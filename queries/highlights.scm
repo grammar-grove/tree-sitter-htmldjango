@@ -12,7 +12,7 @@
 ] @tag
 
 [
- (tag_name) 
+ (tag_name)
 ] @function
 
 (variable_name) @variable

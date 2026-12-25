@@ -146,11 +146,9 @@ string
 translated filter argument
 ==================
 
-<div>
-  <span class="w-editing-sessions__name">
-    {{ session.user|user_display_name|default:_("System") }}
-  </span>
-</div>
+<p>
+  {{ user.nickname|truncatechars:20|default:_("Anonymous") }}
+</p>
 
 ---
 
@@ -159,8 +157,46 @@ translated filter argument
   (variable
     (variable_name)
     (filter
-      (filter_name))
+      (filter_name)
+      (filter_argument))
     (filter
       (filter_name)
       (filter_argument)))
+  (content))
+
+==================
+translated strings, numbers and signed filter arguments
+==================
+
+{{ _("Home") }}{{ 42 }}{{ -1.5 }}{{ total|add:-1 }}{{ price|default:0.5 }}
+
+---
+
+(template
+  (string)
+  (number)
+  (number)
+  (variable
+    (variable_name)
+    (filter
+      (filter_name)
+      (filter_argument)))
+  (variable
+    (variable_name)
+    (filter
+      (filter_name)
+      (filter_argument)))
+  (content))
+
+==================
+escaped quotes
+==================
+
+{{ "say \"hi\"" }}{{ 'it\'s' }}
+
+---
+
+(template
+  (string)
+  (string)
   (content))

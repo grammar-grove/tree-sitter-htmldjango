@@ -160,7 +160,7 @@
     },
     "number": {
       "type": "PATTERN",
-      "value": "[0-9]+"
+      "value": "-?[0-9]+(\\.[0-9]+)?"
     },
     "boolean": {
       "type": "TOKEN",
@@ -225,8 +225,17 @@
             {
               "type": "REPEAT",
               "content": {
-                "type": "PATTERN",
-                "value": "[^']"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "PATTERN",
+                    "value": "[^'\\\\]"
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "\\\\."
+                  }
+                ]
               }
             },
             {
@@ -245,8 +254,17 @@
             {
               "type": "REPEAT",
               "content": {
-                "type": "PATTERN",
-                "value": "[^\"]"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "PATTERN",
+                    "value": "[^\"\\\\]"
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "\\\\."
+                  }
+                ]
               }
             },
             {
@@ -300,6 +318,14 @@
             {
               "type": "SYMBOL",
               "name": "string"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_translated_string"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "number"
             }
           ]
         },
@@ -388,6 +414,18 @@
     "filter_argument": {
       "type": "SEQ",
       "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "-"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
         {
           "type": "SYMBOL",
           "name": "_identifier"
@@ -1075,15 +1113,12 @@
         {
           "type": "REPEAT",
           "content": {
-            "type": "SYMBOL",
-            "name": "_node"
-          }
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
+            "type": "CHOICE",
             "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_node"
+              },
               {
                 "type": "ALIAS",
                 "content": {
@@ -1092,13 +1127,6 @@
                 },
                 "named": true,
                 "value": "branch_statement"
-              },
-              {
-                "type": "REPEAT",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_node"
-                }
               }
             ]
           }
@@ -1596,13 +1624,24 @@
           },
           {
             "type": "PATTERN",
-            "value": "([^#]|#[^}])*"
+            "value": "([^#]|#+[^#}])*"
           },
           {
-            "type": "STRING",
-            "value": "#}"
+            "type": "PATTERN",
+            "value": "#+\\}"
           }
         ]
+      }
+    },
+    "_comment_note": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": -1,
+        "content": {
+          "type": "PATTERN",
+          "value": "([^%\\s]|%[^}])([^%\\r\\n]|%[^}\\r\\n])*"
+        }
       }
     },
     "paired_comment": {
@@ -1621,7 +1660,7 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "_identifier"
+              "name": "_comment_note"
             },
             {
               "type": "BLANK"
@@ -1651,8 +1690,20 @@
       ]
     },
     "content": {
-      "type": "PATTERN",
-      "value": "([^\\{]|\\{[^{%#])+"
+      "type": "TOKEN",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "([^\\{]|\\{[^{%#])+"
+          },
+          {
+            "type": "STRING",
+            "value": "{"
+          }
+        ]
+      }
     }
   },
   "extras": [
@@ -1661,11 +1712,7 @@
       "value": "\\s"
     }
   ],
-  "conflicts": [
-    [
-      "if_statement"
-    ]
-  ],
+  "conflicts": [],
   "precedences": [],
   "externals": [
     {
