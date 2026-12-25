@@ -152,6 +152,10 @@
         {
           "type": "variable",
           "named": true
+        },
+        {
+          "type": "verbatim_label",
+          "named": true
         }
       ]
     }
@@ -290,6 +294,10 @@
     "named": false
   },
   {
+    "type": ")",
+    "named": false
+  },
+  {
     "type": ",",
     "named": false
   },
@@ -323,6 +331,10 @@
   },
   {
     "type": ">=",
+    "named": false
+  },
+  {
+    "type": "_(",
     "named": false
   },
   {
@@ -367,6 +379,10 @@
   },
   {
     "type": "variable_name",
+    "named": true
+  },
+  {
+    "type": "verbatim_label",
     "named": true
   },
   {
