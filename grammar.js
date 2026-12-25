@@ -7,6 +7,8 @@ module.exports = grammar({
     $._paired_comment_content
   ],
 
+  conflicts: $ => [[$.if_statement]],
+
   rules: {
     template: $ => repeat(
       $._node
@@ -106,7 +108,7 @@ module.exports = grammar({
     if_statement: $ => seq(
       "{%", alias("if", $.tag_name), repeat($._attribute), "%}",
       repeat($._node),
-      repeat(prec.left(seq(
+      repeat((seq(
         alias($.elif_statement, $.branch_statement),
         repeat($._node),
       ))),
